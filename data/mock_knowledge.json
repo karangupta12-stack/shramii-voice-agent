@@ -1,0 +1,98 @@
+{
+  "title": "Shramii fictional training FAQ and price list. All amounts are mock inspection fees only.",
+  "entries": [
+    {
+      "id": "faq.hours",
+      "topics": [
+        "service hours",
+        "working hours",
+        "business hours",
+        "opening hours",
+        "hours",
+        "service time",
+        "when open",
+        "open time",
+        "when close",
+        "close time",
+        "काम करने का समय",
+        "काम का समय",
+        "closing hours",
+        "service working hours",
+        "service opening hours",
+        "service start time"
+      ],
+      "answer": "Service windows are 09:00–11:00, 11:00–13:00, 14:00–16:00 and 16:00–18:00 IST. Availability depends on the appointment date."
+    },
+    {
+      "id": "faq.appliances",
+      "topics": [
+        "appliances support",
+        "appliances repair",
+        "appliances service",
+        "appliance categories",
+        "types appliances support",
+        "types appliances repair",
+        "ac repair",
+        "fridge repair",
+        "washing machine repair",
+        "microwave repair",
+        "service ac",
+        "service fridge",
+        "service washing machine",
+        "service microwave",
+        "कौन से उपकरण ठीक करते",
+        "appliance supported categories"
+      ],
+      "answer": "Our mock service covers air conditioners, refrigerators, washing machines and microwaves."
+    },
+    {
+      "id": "faq.reschedule",
+      "topics": [
+        "reschedule",
+        "reschedule appointment",
+        "to reschedule appointment",
+        "to reschedule",
+        "reschedule work",
+        "reschedule appointment work",
+        "change appointment",
+        "change appointment time",
+        "reschedule process",
+        "reschedule policy",
+        "how reschedule",
+        "how reschedule appointment",
+        "how to reschedule",
+        "how to reschedule appointment",
+        "how reschedule work",
+        "how reschedule appointment work",
+        "how change appointment",
+        "how change appointment time",
+        "how change time",
+        "kaise reschedule appointment",
+        "appointment kaise reschedule kar sakta hoon",
+        "मैं अपॉइंटमेंट कैसे बदलूँ"
+      ],
+      "answer": "To reschedule, request a different time window. We keep the original reservation while checking availability. If the requested window is full, you can choose an offered alternative."
+    },
+    {
+      "id": "inspection.ac",
+      "topics": [
+        "ac inspection price"
+      ],
+      "answer": "The fictional AC inspection fee is ₹350. This covers inspection only. The total repair cost is unknown."
+    },
+    {
+      "id": "inspection.fridge",
+      "topics": [
+        "fridge inspection price"
+      ],
+      "answer": "The fictional refrigerator inspection fee is ₹300. This covers inspection only. The total repair cost is unknown."
+    },
+    {
+      "id": "inspection.washer",
+      "topics": [
+        "washing machine inspection price"
+      ],
+      "answer": "The fictional washing machine inspection fee is ₹250. This covers inspection only. The total repair cost is unknown."
+    }
+  ]
+}

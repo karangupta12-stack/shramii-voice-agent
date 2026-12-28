@@ -1,0 +1,130 @@
+{
+  "case": "full",
+  "visit": 2,
+  "service_date": "2027-01-15",
+  "initial": {
+    "status": "pending",
+    "opt_out": false,
+    "reservation": {
+      "id": 2,
+      "technician_id": 1,
+      "slot_id": 2
+    }
+  },
+  "turns": [
+    {
+      "input": "Start call",
+      "booking": {
+        "status": "pending",
+        "opt_out": false,
+        "reservation": {
+          "id": 2,
+          "technician_id": 1,
+          "slot_id": 2
+        }
+      },
+      "revision": 1,
+      "message": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "nodes": [
+        "calling"
+      ],
+      "stage": "calling",
+      "next_action": "await_response",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "3",
+      "booking": {
+        "status": "reschedule_requested",
+        "opt_out": false,
+        "reservation": {
+          "id": 2,
+          "technician_id": 1,
+          "slot_id": 2
+        }
+      },
+      "revision": 2,
+      "message": "What is wrong with the appliance, what landmark is nearby, and which time window do you prefer?",
+      "nodes": [
+        "calling",
+        "details"
+      ],
+      "stage": "details",
+      "next_action": "collect_details",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "My fridge is leaking near Moonberry Park. Come 09:00-11:00.",
+      "booking": {
+        "status": "reschedule_requested",
+        "opt_out": false,
+        "reservation": {
+          "id": 2,
+          "technician_id": 1,
+          "slot_id": 2
+        }
+      },
+      "revision": 3,
+      "message": "Requested window is full. Choose an available alternative or reject the offer.",
+      "nodes": [
+        "details",
+        "decision"
+      ],
+      "stage": "offer",
+      "action": "offer_alternatives",
+      "next_action": "choose_alternative",
+      "human_handoff": false,
+      "error": null,
+      "alternative_slots": [
+        {
+          "slot_id": 3,
+          "time": "14:00-16:00"
+        },
+        {
+          "slot_id": 4,
+          "time": "16:00-18:00"
+        }
+      ]
+    },
+    {
+      "input": "accept slot 3",
+      "booking": {
+        "status": "confirmed",
+        "opt_out": false,
+        "reservation": {
+          "id": 11,
+          "technician_id": 3,
+          "slot_id": 3
+        }
+      },
+      "revision": 4,
+      "message": "The explicitly requested window is available. Original assignment released.",
+      "nodes": [
+        "decision"
+      ],
+      "stage": "finished",
+      "action": "reschedule",
+      "next_action": "scheduled",
+      "human_handoff": false,
+      "error": null,
+      "alternative_slots": []
+    }
+  ],
+  "expected": [
+    "reschedule",
+    "confirmed"
+  ],
+  "actual": [
+    "reschedule",
+    "confirmed"
+  ],
+  "result": "pass",
+  "fake_model_requests": 1,
+  "sql_checkpoints": 4,
+  "sql_pending": 0,
+  "mongo_transcripts": 6,
+  "mongo_decisions": 2,
+  "replacement": null
+}

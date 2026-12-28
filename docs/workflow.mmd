@@ -1,0 +1,53 @@
+---
+title: Shramii · One customer turn
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "17px"
+    primaryTextColor: "#142f47"
+    lineColor: "#526e80"
+    edgeLabelBackground: "#ffffff"
+    background: "#ffffff"
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    nodeSpacing: 50
+    rankSpacing: 54
+    padding: 14
+    wrappingWidth: 280
+---
+flowchart TB
+  UI("React text simulator<br/>Start or reply") --> API("Django + DRF<br/>Validate event and revision")
+  API -->|New turn or eligible retry| P("Prepare the turn<br/>Check intent before questions")
+  API -->|Identical completed event| Cached("Return saved reply")
+  P <-->|Free text needing extraction| Model("LangChain + Groq<br/>Validate Pydantic JSON")
+  P --> G{"LangGraph<br/>Conditional routing"}
+  G -.-> Trace("LangSmith · optional<br/>Private step traces")
+  G -->|Start or keypad| C("Calling Agent<br/>Prompt or re-prompt → pause")
+  C -->|1 confirm or 3 change| D("Detail Collection Agent<br/>Check quotes and time<br/>Missing → ask · 503 → retry")
+  G -->|Detail reply| D
+  G -->|FAQ or price| R("Local RAG<br/>FAQ and inspection fees<br/>Known → cite and resume")
+  G -->|Offer choice| S
+  C -->|2 cancel, stop or missed| S
+  D -->|Complete, intent or risk| S
+  R -->|Unsupported| S("Decision Agent<br/>Recheck capacity and give a reason")
+  S -->|Review required| H("Human handoff<br/>Keep reservation and reason")
+  S -->|Slot full| O("Offer alternatives<br/>Hold until explicit choice")
+  S -->|Resolved| F("Retain, move or promote<br/>Hold for retry or opt-out")
+  %% Each pause also ends the turn with a saved checkpoint.
+  H --> DB
+  O --> DB
+  F --> DB[("PostgreSQL · atomic commit<br/>Each turn, including pauses<br/>Booking and outbox")]
+  DB -->|After commit or replay| M[("MongoDB<br/>Transcripts and details<br/>Decision logs")]
+  DB --> Reply("Reply with stage and revision<br/>Next event starts another turn")
+  classDef agent fill:#123b55,color:#ffffff,stroke:#123b55,stroke-width:2px
+  classDef route fill:#ddf5f0,stroke:#087e73,color:#074d49,stroke-width:2px
+  classDef basic fill:#f2f6fa,stroke:#a3b8c9,color:#153854
+  classDef review fill:#fff1de,stroke:#b86a24,color:#783b0a
+  classDef store fill:#e6efff,stroke:#466da8,color:#143660
+  class UI,API,P,Model,Trace,Cached,F,O,Reply basic
+  class C,D,S agent
+  class G,R route
+  class H review
+  class DB,M store

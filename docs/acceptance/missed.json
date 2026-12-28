@@ -1,0 +1,76 @@
+{
+  "case": "missed",
+  "visit": 3,
+  "service_date": "2027-01-15",
+  "initial": {
+    "status": "pending",
+    "opt_out": false,
+    "reservation": {
+      "id": 3,
+      "technician_id": 1,
+      "slot_id": 3
+    }
+  },
+  "turns": [
+    {
+      "input": "Start call",
+      "booking": {
+        "status": "pending",
+        "opt_out": false,
+        "reservation": {
+          "id": 3,
+          "technician_id": 1,
+          "slot_id": 3
+        }
+      },
+      "revision": 1,
+      "message": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "nodes": [
+        "calling"
+      ],
+      "stage": "calling",
+      "next_action": "await_response",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "no_answer=true",
+      "booking": {
+        "status": "pending",
+        "opt_out": false,
+        "reservation": {
+          "id": 3,
+          "technician_id": 1,
+          "slot_id": 3
+        }
+      },
+      "revision": 2,
+      "message": "No answer. Preserve the reservation for a later attempt.",
+      "nodes": [
+        "calling",
+        "decision"
+      ],
+      "stage": "finished",
+      "action": "retry_call",
+      "next_action": "retry_later",
+      "human_handoff": false,
+      "error": null,
+      "alternative_slots": []
+    }
+  ],
+  "expected": [
+    "retry_call",
+    "pending"
+  ],
+  "actual": [
+    "retry_call",
+    "pending"
+  ],
+  "result": "pass",
+  "fake_model_requests": 0,
+  "sql_checkpoints": 2,
+  "sql_pending": 0,
+  "mongo_transcripts": 3,
+  "mongo_decisions": 1,
+  "replacement": null
+}

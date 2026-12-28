@@ -1,0 +1,18 @@
+Django==5.2.20
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+psycopg[binary]==3.3.11
+pymongo==4.20.3
+pydantic==2.14.4
+langchain-core==1.9.7
+langchain-groq==1.2.1
+groq==1.7.0
+langgraph==1.3.6
+langsmith==0.18.3
+python-dotenv==1.2.5
+tzdata==2026.6
+
+# Integration tests, including requests to a threaded Django live server.
+pytest==9.2.0
+pytest-django==4.14.0
+httpx==0.29.0

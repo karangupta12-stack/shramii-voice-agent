@@ -1,0 +1,67 @@
+# Local credentials and machine settings
+.env
+.env.*
+*.env
+*.local
+*.pem
+*.key
+*.pfx
+*.p12
+!.env.example
+
+# Python environments and caches
+.venv*/
+venv/
+__pypackages__/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+
+# Frontend dependencies, builds and test output
+node_modules/
+dist/
+build/
+playwright-report/
+test-results/
+.vite/
+
+# Editor state, temporary files and archives
+.codex/
+.history/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+tmp/
+temp/
+*.zip
+*.tar.gz
+*.7z
+
+# Local databases, volumes and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql
+!backend/bookings/migrations/initial.sql
+!docs/tomorrow.sql
+*.bson
+backup/
+backups/
+dumps/
+postgres_data/
+mongo_data/
+mongo_config/

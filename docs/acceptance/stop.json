@@ -1,0 +1,76 @@
+{
+  "case": "stop",
+  "visit": 9,
+  "service_date": "2027-01-15",
+  "initial": {
+    "status": "pending",
+    "opt_out": false,
+    "reservation": {
+      "id": 9,
+      "technician_id": 3,
+      "slot_id": 2
+    }
+  },
+  "turns": [
+    {
+      "input": "Start call",
+      "booking": {
+        "status": "pending",
+        "opt_out": false,
+        "reservation": {
+          "id": 9,
+          "technician_id": 3,
+          "slot_id": 2
+        }
+      },
+      "revision": 1,
+      "message": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "nodes": [
+        "calling"
+      ],
+      "stage": "calling",
+      "next_action": "await_response",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "Stop calling me.",
+      "booking": {
+        "status": "pending",
+        "opt_out": true,
+        "reservation": {
+          "id": 9,
+          "technician_id": 3,
+          "slot_id": 2
+        }
+      },
+      "revision": 2,
+      "message": "Customer opted out of calls. Appointment unchanged.",
+      "nodes": [
+        "calling",
+        "decision"
+      ],
+      "stage": "finished",
+      "action": "opt_out",
+      "next_action": "end_call",
+      "human_handoff": false,
+      "error": null,
+      "alternative_slots": []
+    }
+  ],
+  "expected": [
+    "opt_out",
+    "pending"
+  ],
+  "actual": [
+    "opt_out",
+    "pending"
+  ],
+  "result": "pass",
+  "fake_model_requests": 0,
+  "sql_checkpoints": 2,
+  "sql_pending": 0,
+  "mongo_transcripts": 3,
+  "mongo_decisions": 1,
+  "replacement": null
+}

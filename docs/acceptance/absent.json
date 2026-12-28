@@ -1,0 +1,95 @@
+{
+  "case": "absent",
+  "visit": 6,
+  "service_date": "2027-01-15",
+  "initial": {
+    "status": "pending",
+    "opt_out": false,
+    "reservation": {
+      "id": 6,
+      "technician_id": 2,
+      "slot_id": 2
+    }
+  },
+  "turns": [
+    {
+      "input": "Start call",
+      "booking": {
+        "status": "pending",
+        "opt_out": false,
+        "reservation": {
+          "id": 6,
+          "technician_id": 2,
+          "slot_id": 2
+        }
+      },
+      "revision": 1,
+      "message": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "nodes": [
+        "calling"
+      ],
+      "stage": "calling",
+      "next_action": "await_response",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "1",
+      "booking": {
+        "status": "confirmed",
+        "opt_out": false,
+        "reservation": {
+          "id": 6,
+          "technician_id": 2,
+          "slot_id": 2
+        }
+      },
+      "revision": 2,
+      "message": "What is wrong with the appliance, what landmark is nearby, and which time window do you prefer?",
+      "nodes": [
+        "calling",
+        "details"
+      ],
+      "stage": "details",
+      "next_action": "collect_details",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "I will not be home.",
+      "booking": {
+        "status": "confirmed",
+        "opt_out": false,
+        "reservation": {
+          "id": 6,
+          "technician_id": 2,
+          "slot_id": 2
+        }
+      },
+      "revision": 3,
+      "message": "Your reservation is held. Do you want to cancel or reschedule? Reply cancel or reschedule.",
+      "nodes": [
+        "details"
+      ],
+      "stage": "details",
+      "next_action": "clarify_intent",
+      "human_handoff": false,
+      "error": null
+    }
+  ],
+  "expected": [
+    "clarify_intent",
+    "confirmed"
+  ],
+  "actual": [
+    "clarify_intent",
+    "confirmed"
+  ],
+  "result": "pass",
+  "fake_model_requests": 0,
+  "sql_checkpoints": 3,
+  "sql_pending": 0,
+  "mongo_transcripts": 6,
+  "mongo_decisions": 0,
+  "replacement": null
+}

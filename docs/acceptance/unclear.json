@@ -1,0 +1,95 @@
+{
+  "case": "unclear",
+  "visit": 7,
+  "service_date": "2027-01-15",
+  "initial": {
+    "status": "pending",
+    "opt_out": false,
+    "reservation": {
+      "id": 7,
+      "technician_id": 2,
+      "slot_id": 3
+    }
+  },
+  "turns": [
+    {
+      "input": "Start call",
+      "booking": {
+        "status": "pending",
+        "opt_out": false,
+        "reservation": {
+          "id": 7,
+          "technician_id": 2,
+          "slot_id": 3
+        }
+      },
+      "revision": 1,
+      "message": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "nodes": [
+        "calling"
+      ],
+      "stage": "calling",
+      "next_action": "await_response",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "1",
+      "booking": {
+        "status": "confirmed",
+        "opt_out": false,
+        "reservation": {
+          "id": 7,
+          "technician_id": 2,
+          "slot_id": 3
+        }
+      },
+      "revision": 2,
+      "message": "What is wrong with the appliance, what landmark is nearby, and which time window do you prefer?",
+      "nodes": [
+        "calling",
+        "details"
+      ],
+      "stage": "details",
+      "next_action": "collect_details",
+      "human_handoff": false,
+      "error": null
+    },
+    {
+      "input": "After lunch, maybe.",
+      "booking": {
+        "status": "confirmed",
+        "opt_out": false,
+        "reservation": {
+          "id": 7,
+          "technician_id": 2,
+          "slot_id": 3
+        }
+      },
+      "revision": 3,
+      "message": "Which time window do you prefer? 09:00-11:00, 11:00-13:00, 14:00-16:00, 16:00-18:00 IST.",
+      "nodes": [
+        "details"
+      ],
+      "stage": "details",
+      "next_action": "collect_details",
+      "human_handoff": false,
+      "error": null
+    }
+  ],
+  "expected": [
+    "collect_details",
+    "confirmed"
+  ],
+  "actual": [
+    "collect_details",
+    "confirmed"
+  ],
+  "result": "pass",
+  "fake_model_requests": 1,
+  "sql_checkpoints": 3,
+  "sql_pending": 0,
+  "mongo_transcripts": 6,
+  "mongo_decisions": 0,
+  "replacement": null
+}
